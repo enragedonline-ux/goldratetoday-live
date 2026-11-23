@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img" aria-label="Gold rate in India rebounds after a 14-month low — world spot up about 2% on 23 November 2026 after breaking below $3,600 an ounce last week">
+  <rect width="800" height="480" fill="#0f2040"/>
+  <rect width="800" height="6" fill="#d4af37"/>
+  <text x="40" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#ffffff">Gold in India — The Rebound</text>
+  <text x="40" y="84" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#d4af37">23 November 2026 · spot up ~2% after the 14-month low</text>
+  <line x1="60" y1="300" x2="740" y2="300" stroke="#cbd5e1" stroke-opacity="0.25" stroke-width="1"/>
+  <polyline points="120,275 680,163" fill="none" stroke="#d4af37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="120" cy="275" r="6" fill="#d4af37" stroke="#0f2040" stroke-width="2"/>
+  <circle cx="680" cy="163" r="6" fill="#d4af37" stroke="#0f2040" stroke-width="2"/>
+  <text x="120" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Below $3,600</text>
+  <text x="680" y="138" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#ffffff">$3,604–$3,620</text>
+  <text x="120" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#cbd5e1">Last week</text>
+  <text x="680" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#cbd5e1">23 Nov</text>
+  <rect x="40" y="370" width="720" height="70" rx="6" fill="#16294d" stroke="#d4af37" stroke-width="1"/>
+  <text x="400" y="398" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#ffffff">Spot up ~2% in a day · biggest weekly fall since March</text>
+  <text x="400" y="424" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#cbd5e1">A bounce is not a bottom — watch whether $3,600 holds</text>
+</svg>
