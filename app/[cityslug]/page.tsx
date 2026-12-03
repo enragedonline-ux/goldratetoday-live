@@ -100,6 +100,7 @@ export default async function CityPage({ params }: Props) {
       <section className="block" aria-label="Morning and evening rates">
         <h2>Morning and Evening Rates in {c.city}</h2>
         <p className="lead">Morning is yesterday&apos;s derived close and evening is the current spot price. These are opening versus current figures, not official local sessions.</p>
+        <div className="table-scroll table-scroll--wide">
         <table>
           <thead><tr><th>Session</th><th>24K / gram</th><th>22K / gram</th><th>18K / gram</th><th>14K / gram</th></tr></thead>
           <tbody>
@@ -112,11 +113,13 @@ export default async function CityPage({ params }: Props) {
             ))}
           </tbody>
         </table>
+        </div>
       </section>
       {c.slug === "kerala" && (
         <section className="block" aria-label="Kerala pavan rates">
           <h2>Kerala: 1 Pavan Gold Rate</h2>
           <p className="lead">One pavan is 8 grams, the traditional unit used for gold in Kerala. The table below is the same benchmark, worked out for 8 grams.</p>
+          <div className="table-scroll">
           <table>
             <thead><tr><th>Weight</th><th>22K</th><th>24K</th></tr></thead>
             <tbody>
@@ -125,6 +128,7 @@ export default async function CityPage({ params }: Props) {
               <tr><td>10 gram</td><td><span className="rate">{inr(r22.per10Gram)}</span></td><td><span className="rate">{inr(r24.per10Gram)}</span></td></tr>
             </tbody>
           </table>
+          </div>
           <p className="date-line">Benchmark only, before GST and making charges. See the pavan explainer in the blog.</p>
         </section>
       )}

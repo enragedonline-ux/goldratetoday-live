@@ -221,3 +221,25 @@ th { background: var(--surface2); font-size: 13.5px; letter-spacing: 0.02em; }
   color: var(--muted); cursor: pointer; padding: 4px 6px;
 }
 .popup-close:hover { color: var(--ink); }
+
+/* Wide tables (e.g. Morning and Evening Rates, 5 columns): on a phone the
+   table is wider than the screen, so it used to squeeze the columns and
+   push the whole page sideways. The wrapper lets the table keep its
+   desktop column widths and scroll sideways inside its own section.
+   --wide gives the 5-column tables a fixed minimum width so the rate
+   pills never get crushed; other tables scroll only if their content
+   is wider than the screen. */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll--wide table { min-width: 560px; }
+
+/* Popup on mobile (max-width 520px): tighter padding so the card fits
+   small screens with room to spare, a full-width CTA button for an
+   easy tap, and a bigger close button (44px touch target). */
+@media (max-width: 520px) {
+  .popup-overlay { padding: 16px; }
+  .popup-card { padding: 20px 18px 18px; max-width: 340px; }
+  .popup-card h3 { font-size: 19px; }
+  .popup-card p { font-size: 14px; }
+  .popup-card .cta { display: block; text-align: center; padding: 12px 18px; }
+  .popup-close { font-size: 26px; padding: 8px 12px; top: 4px; right: 6px; }
+}

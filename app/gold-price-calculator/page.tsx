@@ -211,6 +211,7 @@ export default async function CalculatorPage() {
             The same {data.live ? "live" : "sample"} rates the calculator
             uses, for every purity on this site.
           </p>
+          <div className="table-scroll">
           <table>
             <thead>
               <tr>
@@ -231,6 +232,7 @@ export default async function CalculatorPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </section>
 
         <section className="block faq" aria-label="Frequently asked questions">

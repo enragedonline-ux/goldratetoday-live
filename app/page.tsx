@@ -212,6 +212,7 @@ export default async function HomePage() {
               </>
             )}
           </p>
+          <div className="table-scroll table-scroll--wide">
           <table>
             <thead>
               <tr>
@@ -234,6 +235,7 @@ export default async function HomePage() {
               ))}
             </tbody>
           </table>
+          </div>
           <p className="date-line">
             {data.live
               ? "Spot benchmark, before GST and making charges. See the note at the top of the page."
@@ -272,6 +274,7 @@ export default async function HomePage() {
           </p>
           {data.historyAvailable && data.history7 ? (
             <>
+              <div className="table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -296,6 +299,7 @@ export default async function HomePage() {
                   ))}
                 </tbody>
               </table>
+              </div>
               {historyLow !== null && historyHigh !== null && (
                 <p className="date-line">
                   7-day range: low <span className="rate">{inr(historyLow)} / gram</span>, high <span className="rate">{inr(historyHigh)} / gram</span>
@@ -319,6 +323,7 @@ export default async function HomePage() {
             weight and any purity, with GST and making charges added in,
             use the full calculator.
           </p>
+          <div className="table-scroll">
           <table>
             <thead>
               <tr>
@@ -332,6 +337,7 @@ export default async function HomePage() {
               <tr><td>10 gram</td><td><span className="rate">{inr(rate22.per10Gram)}</span></td></tr>
             </tbody>
           </table>
+          </div>
           <p className="date-line">Metal cost only, before GST and making charges.</p>
           <p><a className="cta" href="/gold-price-calculator/">Open the full calculator</a></p>
         </section>
