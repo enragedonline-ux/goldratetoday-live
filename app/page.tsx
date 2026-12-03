@@ -6,7 +6,7 @@ import { CITIES, cityUrl } from "@/lib/cities";
 import { POSTS } from "@/lib/posts";
 import { getLiveGold } from "@/lib/live";
 import Footer from "@/components/Footer";
-import { BannerAd, BannerAd300, NativeAd } from "@/components/Ads";
+import { BannerAd, BannerAd728, BannerAd300, BannerAd320, BannerAd160x300, BannerAd160x600, NativeAd } from "@/components/Ads";
 
 const DESCRIPTION =
   "Gold rate in India today for 24K, 22K, 18K and 14K, per gram and per 10 gram, with morning and evening rates and a purity guide.";
@@ -134,6 +134,7 @@ export default async function HomePage() {
         </div>
       </header>
 
+      <BannerAd728 />
       <BannerAd />
 
       <main className="wrap" id="top">
@@ -386,7 +387,10 @@ export default async function HomePage() {
         </section>
       </main>
       <BannerAd300 />
+      <BannerAd320 />
       <NativeAd />
+      <BannerAd160x300 />
+      <BannerAd160x600 />
       <Footer />
     </>
   );

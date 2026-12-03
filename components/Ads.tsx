@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Bauval ad units the user supplied for goldratetoday.live (2026-11-17):
 //  - Banner: atOptions key 88e6bdd1bc7d0811fca7b3511176f168, 468x60 iframe
@@ -23,6 +23,10 @@ declare global {
     atOptions?: Record<string, unknown>;
     __grtBannerLoaded?: boolean;
     __grtBanner300Loaded?: boolean;
+    __grtBanner728Loaded?: boolean;
+    __grtBanner320Loaded?: boolean;
+    __grtBanner160x300Loaded?: boolean;
+    __grtBanner160x600Loaded?: boolean;
     __grtNativeLoaded?: boolean;
     __grtPopunderLoaded?: boolean;
     __grtAbsCloudPopunderLoaded?: boolean;
@@ -139,6 +143,95 @@ export function BannerAd300() {
     if (window.__grtBanner300Loaded) return;
     window.__grtBanner300Loaded = true;
     queueBannerAd(slot, "7a519c267ccb8598701f1f30c8f8868c", 300, 250);
+  }, []);
+
+  return (
+    <div className="ad-slot ad-banner" ref={slotRef} aria-label="Advertisement">
+      <span className="ad-label">Advertisement</span>
+    </div>
+  );
+}
+
+/**
+ * 728x90 leaderboard (dashboard unit 728x90_1, key
+ * 038f14030aaa003587c02d8675a56b9b). Rendered at the very top of the page,
+ * above the 468x60. Desktop-only: on screens narrower than 768px it
+ * renders nothing and never loads the script, so the 728px creative can
+ * never overflow a phone layout.
+ */
+export function BannerAd728() {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const [tooNarrow, setTooNarrow] = useState(false);
+
+  useEffect(() => {
+    const slot = slotRef.current;
+    collapseIfEmpty(slot);
+    if (window.innerWidth < 768) {
+      setTooNarrow(true);
+      return;
+    }
+    if (window.__grtBanner728Loaded) return;
+    window.__grtBanner728Loaded = true;
+    queueBannerAd(slot, "038f14030aaa003587c02d8675a56b9b", 728, 90);
+  }, []);
+
+  if (tooNarrow) return null;
+
+  return (
+    <div className="ad-slot ad-banner" ref={slotRef} aria-label="Advertisement">
+      <span className="ad-label">Advertisement</span>
+    </div>
+  );
+}
+
+/** 320x50 mobile banner (dashboard unit 320x50_1, key d0d0882b7efa3aac7fbe7c21f1d1d1bf). */
+export function BannerAd320() {
+  const slotRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const slot = slotRef.current;
+    collapseIfEmpty(slot);
+    if (window.__grtBanner320Loaded) return;
+    window.__grtBanner320Loaded = true;
+    queueBannerAd(slot, "d0d0882b7efa3aac7fbe7c21f1d1d1bf", 320, 50);
+  }, []);
+
+  return (
+    <div className="ad-slot ad-banner" ref={slotRef} aria-label="Advertisement">
+      <span className="ad-label">Advertisement</span>
+    </div>
+  );
+}
+
+/** 160x300 skyscraper (dashboard unit 160x300_1, key fae5ea3b17219dc49787ee640dfa720a). */
+export function BannerAd160x300() {
+  const slotRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const slot = slotRef.current;
+    collapseIfEmpty(slot);
+    if (window.__grtBanner160x300Loaded) return;
+    window.__grtBanner160x300Loaded = true;
+    queueBannerAd(slot, "fae5ea3b17219dc49787ee640dfa720a", 160, 300);
+  }, []);
+
+  return (
+    <div className="ad-slot ad-banner" ref={slotRef} aria-label="Advertisement">
+      <span className="ad-label">Advertisement</span>
+    </div>
+  );
+}
+
+/** 160x600 skyscraper (dashboard unit 160x600_1, key 9fd8ae3bcfc3010589d707780c93b5df). */
+export function BannerAd160x600() {
+  const slotRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const slot = slotRef.current;
+    collapseIfEmpty(slot);
+    if (window.__grtBanner160x600Loaded) return;
+    window.__grtBanner160x600Loaded = true;
+    queueBannerAd(slot, "9fd8ae3bcfc3010589d707780c93b5df", 160, 600);
   }, []);
 
   return (
