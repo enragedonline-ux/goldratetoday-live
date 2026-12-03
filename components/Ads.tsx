@@ -22,6 +22,7 @@ declare global {
   interface Window {
     atOptions?: Record<string, unknown>;
     __grtBannerLoaded?: boolean;
+    __grtBanner300Loaded?: boolean;
     __grtNativeLoaded?: boolean;
     __grtPopunderLoaded?: boolean;
     __grtAbsCloudPopunderLoaded?: boolean;
@@ -45,6 +46,38 @@ function injectScript(src: string, attrs: Record<string, string> = {}) {
   return s;
 }
 
+// Banner scripts share one global atOptions, so two banner units on the
+// same page must load strictly one after another — otherwise the second
+// unit overwrites atOptions before the first script has read it, and the
+// first slot renders the wrong creative (or nothing). Each queued banner
+// resolves on load, on error, or after an 8s timeout, so a blocked first
+// script never stalls the second one.
+let bannerQueue: Promise<void> = Promise.resolve();
+
+function queueBannerAd(slot: HTMLElement | null, key: string, width: number, height: number) {
+  bannerQueue = bannerQueue.then(
+    () =>
+      new Promise<void>((resolve) => {
+        let done = false;
+        const finish = () => {
+          if (!done) {
+            done = true;
+            resolve();
+          }
+        };
+        window.atOptions = { key, format: "iframe", height, width, params: {} };
+        const s = document.createElement("script");
+        s.src = `https://bauval.org/22/${key}`;
+        s.onload = finish;
+        s.onerror = finish;
+        window.setTimeout(finish, 8000);
+        if (slot) slot.appendChild(s);
+        else document.body.appendChild(s);
+      })
+  );
+  return bannerQueue;
+}
+
 /** 468x60 banner, centred, with a small "Advertisement" label. */
 export function BannerAd() {
   const slotRef = useRef<HTMLDivElement>(null);
@@ -54,14 +87,36 @@ export function BannerAd() {
     collapseIfEmpty(slot);
     if (window.__grtBannerLoaded) return;
     window.__grtBannerLoaded = true;
-    window.atOptions = {
-      key: "88e6bdd1bc7d0811fca7b3511176f168",
-      format: "iframe",
-      height: 60,
-      width: 468,
-      params: {},
-    };
-    if (slot) slot.appendChild(injectScript("https://bauval.org/22/88e6bdd1bc7d0811fca7b3511176f168"));
+    queueBannerAd(slot, "88e6bdd1bc7d0811fca7b3511176f168", 468, 60);
+  }, []);
+
+  return (
+    <div className="ad-slot ad-banner" ref={slotRef} aria-label="Advertisement">
+      <span className="ad-label">Advertisement</span>
+    </div>
+  );
+}
+
+/**
+ * 300x250 banner (dashboard unit 300x250_1, key
+ * 7a519c267ccb8598701f1f30c8f8868c). Rendered just above the native slot so
+ * the page carries a second standard-size banner. Loads through the same
+ * banner queue as the 468x60, so the shared atOptions can never be
+ * overwritten mid-load.
+ *
+ * NOTE: the Social Bar unit (SocialBar_1) is NOT added separately — its
+ * dashboard code is the same /14/ script the popunder already loads on
+ * every page, so a second injection would only double-load that script.
+ */
+export function BannerAd300() {
+  const slotRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const slot = slotRef.current;
+    collapseIfEmpty(slot);
+    if (window.__grtBanner300Loaded) return;
+    window.__grtBanner300Loaded = true;
+    queueBannerAd(slot, "7a519c267ccb8598701f1f30c8f8868c", 300, 250);
   }, []);
 
   return (

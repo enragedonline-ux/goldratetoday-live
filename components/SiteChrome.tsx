@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
-import { BannerAd, NativeAd } from "@/components/Ads";
+import { BannerAd, BannerAd300, NativeAd } from "@/components/Ads";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -34,6 +34,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       <main className="wrap" id="top">
         {children}
       </main>
+      <BannerAd300 />
       <NativeAd />
       <Footer />
     </>
