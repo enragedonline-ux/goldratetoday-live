@@ -78,6 +78,28 @@ function queueBannerAd(slot: HTMLElement | null, key: string, width: number, hei
   return bannerQueue;
 }
 
+/**
+ * Popunders must not load until the visit popup is dismissed — otherwise
+ * their document-level click listener catches the popup's Close click and
+ * opens a popunder tab instead of the Smartlink (2026-12-03). Runs fn
+ * immediately if the popup was already dismissed in this session (flag in
+ * sessionStorage), otherwise waits for the "grt-popup-dismissed" event the
+ * popup dispatches on close. If sessionStorage is unavailable, loads at
+ * once (same fallback as the popup itself).
+ */
+function whenPopupDismissed(fn: () => void) {
+  try {
+    if (window.sessionStorage.getItem("grt-popup-dismissed")) {
+      fn();
+      return;
+    }
+  } catch {
+    fn();
+    return;
+  }
+  window.addEventListener("grt-popup-dismissed", fn, { once: true });
+}
+
 /** 468x60 banner, centred, with a small "Advertisement" label. */
 export function BannerAd() {
   const slotRef = useRef<HTMLDivElement>(null);
