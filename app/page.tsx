@@ -74,9 +74,20 @@ export default async function HomePage() {
         "@type": "WebPage",
         "@id": `${SITE_URL}/`,
         url: `${SITE_URL}/`,
-        name: "Gold Rate Today in India",
+        name: "Gold Price Today in India",
         description: HOME_DESCRIPTION,
-        isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/` },
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+      },
+      {
+        "@type": "ItemList",
+        name: "Gold rate today in major Indian cities",
+        itemListElement: CITIES.filter((c) => c.tier === 1).map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: `Gold rate today in ${c.city}`,
+          url: `${SITE_URL}${cityUrl(c)}`,
+        })),
       },
       {
         "@type": "BreadcrumbList",
