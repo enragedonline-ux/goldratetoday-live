@@ -30,20 +30,20 @@ const FAQS = [
   },
 ];
 
-const HOME_DESCRIPTION = "Best live gold rate today in India for 24K, 22K, 18K and 14K. Check city-wise gold rates now — accurate benchmark prices updated every 60 seconds.";
+const HOME_DESCRIPTION = "Gold price today in India — live 24K, 22K, 18K & 14K rates per gram & 10 grams in Delhi, Mumbai, Chennai, Bangalore & Hyderabad, updated every 60 seconds.";
 
 export const metadata: Metadata = {
-  title: "Gold Rate Today in India | Live Gold Rate | GoldRateToday",
+  title: "Gold Price Today in India | 24K & 22K Live Gold Rates",
   description: HOME_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
-    title: "Gold Rate Today in India | Live Gold Rate | GoldRateToday",
+    title: "Gold Price Today in India | 24K & 22K Live Gold Rates",
     description: HOME_DESCRIPTION,
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     type: "website",
   },
-  twitter: { card: "summary", title: "Gold Rate Today in India | Live Gold Rate | GoldRateToday", description: HOME_DESCRIPTION },
+  twitter: { card: "summary", title: "Gold Price Today in India | 24K & 22K Live Gold Rates", description: HOME_DESCRIPTION },
 };
 
 export default async function HomePage() {
