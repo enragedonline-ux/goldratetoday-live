@@ -8,11 +8,11 @@ const NAV = [
   { href: "/gold-rate-today-cities/", label: "Cities" },
   { href: "/24-carat-gold-rate-today/", label: "24K" },
   { href: "/22-carat-gold-rate-today/", label: "22K" },
-  { href: "/18-carat-gold-rate-today/", label: "18K" },
   { href: "/gold-price-calculator/", label: "Calculator" },
   { href: "/blog/", label: "Blog" },
-  { href: "/about/", label: "About" },
-  { href: "/privacy/", label: "Privacy" },
+  { href: "/about/", label: "About Us" },
+  { href: "/contact/", label: "Contact Us" },
+  { href: "/privacy/", label: "Privacy Policy" },
 ];
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
