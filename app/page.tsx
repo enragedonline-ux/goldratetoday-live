@@ -135,11 +135,12 @@ export default async function HomePage() {
             <a href="#rates">Gold Rate Today</a>
             <a href="#rates">24K</a>
             <a href="#rates">22K</a>
-            <a href="#rates">18K</a>
             <a href="/gold-price-calculator/">Calculator</a>
             <a href="/gold-rate-today-cities/">Cities</a>
             <a href="/blog/">Blog</a>
-            <a href="/about/">About</a>
+            <a href="/about/">About Us</a>
+            <a href="/contact/">Contact Us</a>
+            <a href="/privacy/">Privacy Policy</a>
           </nav>
         </div>
       </header>
