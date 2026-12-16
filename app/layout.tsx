@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Fraunces, Inter } from "next/font/google";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
-import { PopunderScript, AbsCloudPopunderScript, AraplhnPopunderScript } from "@/components/Ads";
-import { PopupBanner } from "@/components/PopupBanner";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -88,10 +86,6 @@ gtag('js', new Date());`,
       </head>
       <body>
         {children}
-        <PopunderScript />
-        <AbsCloudPopunderScript />
-        <AraplhnPopunderScript />
-        <PopupBanner />
       </body>
     </html>
   );

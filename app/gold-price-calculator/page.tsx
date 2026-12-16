@@ -5,7 +5,6 @@ import { inr } from "@/lib/rates";
 import { getLiveGold } from "@/lib/live";
 import GoldCalculator from "@/components/GoldCalculator";
 import Footer from "@/components/Footer";
-import { BannerAd, BannerAd728, BannerAd300, BannerAd320, BannerAd160x300, BannerAd160x600, NativeAd } from "@/components/Ads";
 
 const DESCRIPTION =
   "Work out what your gold is worth in India. Enter the weight, pick 24K, 22K, 18K or 14K, and get the metal cost with 3% GST and making charges.";
@@ -128,8 +127,6 @@ export default async function CalculatorPage() {
         </div>
       </header>
 
-      <BannerAd728 />
-      <BannerAd />
 
       <main className="wrap" id="top">
         <div className="notice" role="note">
@@ -255,11 +252,6 @@ export default async function CalculatorPage() {
           </p>
         </section>
       </main>
-      <BannerAd300 />
-      <BannerAd320 />
-      <NativeAd />
-      <BannerAd160x300 />
-      <BannerAd160x600 />
       <Footer />
     </>
   );
