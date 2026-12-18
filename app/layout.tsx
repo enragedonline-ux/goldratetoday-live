@@ -72,6 +72,7 @@ export default function RootLayout({
       <head>
         {/* Google Tag Manager (added 2026-11-18 at the user's request). */}
         <Script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QXSFBMP" />
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8468986107568263" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
